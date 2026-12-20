@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>EPIC تایمر کنسول</title>
+<meta name="claude:search" content="اپ مدیریت کافه گیم EPIC. تایمر ساعتی PS5 و PS4 با نمایش زمان گذشته و هزینه زنده و هشدار پایان زمان. ثبت دستی بازی ایرهاکی و فوتبال دستی. هر ثبت توضیحات و نوع پرداخت نقدی یا کارت دارد. گزارش ماهانه و خروجی اکسل و CSV. ظاهر نئونی مشکی با آبی و بنفش.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:dark;--bg:#07070d;--card:#12121e;--line:#27274a;--tx:#eef0ff;--mut:#8a8fb5;--blue:#3b82f6;--pur:#8b5cf6;--red:#ef4444;--grn:#22c55e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;background:radial-gradient(circle at 50% -10%,#1c1440,var(--bg) 55%) fixed;color:var(--tx);font-family:Tahoma,"Vazirmatn",system-ui,sans-serif}
+body{padding:14px;max-width:720px;margin:auto}
+h1{font-size:24px;margin:2px 0 12px;text-align:center;background:linear-gradient(90deg,var(--blue),var(--pur));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:2px;text-shadow:0 0 24px rgba(139,92,246,.5)}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:12px}
+.tabs button{flex:1;background:none;color:var(--mut);padding:10px}
+.tabs button.on{background:linear-gradient(90deg,var(--blue),var(--pur));color:#fff;box-shadow:0 0 14px rgba(139,92,246,.5)}
+.card{background:linear-gradient(160deg,#171729,var(--card));border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.card.run{border-color:var(--pur);box-shadow:0 0 18px rgba(139,92,246,.5)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.name{font-weight:bold;font-size:18px}.hint{font-size:11px;color:var(--mut)}
+.lbl{text-align:center;font-size:12px;color:var(--mut);margin-top:8px}
+.time{font-size:44px;font-weight:bold;text-align:center;direction:ltr;font-variant-numeric:tabular-nums;text-shadow:0 0 18px rgba(59,130,246,.5)}
+.cost{text-align:center;font-size:21px;color:var(--blue);margin:2px 0 10px}
+.al{text-align:center;font-size:13px;color:var(--mut);margin-bottom:10px}
+input,textarea,select{background:#0b0b15;border:1px solid var(--line);border-radius:10px;color:var(--tx);padding:9px;font-size:15px;font-family:inherit;text-align:center}
+.al input{width:64px;padding:6px}
+textarea{width:100%;text-align:right;min-height:64px}
+.btns{display:flex;gap:8px}
+button{border:0;border-radius:12px;padding:12px;font-size:15px;font-weight:bold;color:#fff;font-family:inherit;flex:1}
+.b1{background:linear-gradient(90deg,var(--blue),var(--pur))}.b2{background:#2a2a48}.b3{background:var(--red)}.b4{background:var(--grn)}
+.small{flex:none;font-size:12px;padding:8px 10px;background:#2a2a48}
+.sum{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.sum b{font-size:22px;color:var(--grn)}
+.pills{display:flex;gap:8px;font-size:12px;color:var(--mut);margin-bottom:8px;flex-wrap:wrap}
+.rw{border-bottom:1px solid var(--line);padding:8px 0;font-size:13px}
+.r1,.r2,.cr{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.r2{color:var(--mut);margin-top:3px}.r1 b{color:var(--tx)}
+.x{flex:none;background:none;color:var(--mut);padding:2px 8px;font-size:13px}
+.cr{padding:8px 0;border-bottom:1px solid var(--line)}
+summary{font-weight:bold}.st{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;gap:8px}.st input,.st select{width:120px;padding:6px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sh{background:var(--card);border:1px solid var(--pur);border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));width:100%;max-width:720px}
+.sh h2{margin:0 0 8px;font-size:19px}.sh .row{margin:10px 0}.sh input#shA{width:100%;font-size:20px}
+.pay{background:#2a2a48}.pay.on{background:linear-gradient(90deg,var(--blue),var(--pur))}
+.cnt{display:flex;align-items:center;justify-content:center;gap:16px}.cnt button{flex:none;width:48px;background:#2a2a48;font-size:22px}.cnt b{font-size:26px}
+#alert{position:sticky;top:6px;z-index:10}.ab{background:var(--red);border-radius:14px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:bold;animation:pl 1s infinite}
+@keyframes pl{50%{opacity:.6}}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#2a2a48;padding:10px 16px;border-radius:12px;font-size:13px;z-index:30;max-width:90%}
+#amt{width:100%;font-size:20px}
+</style>
+</head>
+<body>
+<div id="alert"></div>
+<h1>EPIC ⚡ مدیریت کافه</h1>
+<div class="tabs"><button id="tT" class="on">امروز</button><button id="tR">گزارش ماه</button></div>
+<div id="pT">
+  <div id="devs"></div>
+  <div class="card"><div class="name" style="margin-bottom:8px">🧮 محاسبه‌گر مبلغ به زمان</div>
+    <input id="amt" type="number" inputmode="numeric" placeholder="مبلغ مشتری به تومان مثلا 20000">
+    <div id="cres"></div></div>
+  <div class="card"><div class="sum"><span>درآمد امروز (تومان)</span><b id="tot">۰</b></div>
+    <div class="pills" id="tpay"></div><div id="tlog"></div></div>
+  <details class="card"><summary>⚙️ تنظیم قیمت‌ها</summary><div id="setl"></div></details>
+</div>
+<div id="pR" hidden>
+  <div class="card"><div class="st" style="margin:0 0 10px"><span>ماه</span><select id="ms" style="width:auto"></select></div>
+    <div class="sum"><span>درآمد ماه (تومان)</span><b id="mtot">۰</b></div>
+    <div class="pills" id="mpay"></div><div id="msum"></div>
+    <div class="btns" style="margin-top:12px"><button class="b4" id="xx">📗 خروجی اکسل</button><button class="b1" id="xc">📄 خروجی CSV</button></div></div>
+  <div class="card"><div id="mlog"></div></div>
+</div>
+<div class="ov" id="sheet" hidden><div class="sh">
+  <h2 id="shT"></h2><div id="shI" style="text-align:center;font-size:15px"></div>
+  <div class="row"><div class="hint" style="margin-bottom:4px">مبلغ (قابل ویرایش)</div><input id="shA" type="number" inputmode="numeric"></div>
+  <div class="btns row"><button class="pay on" data-p="cash">💵 نقدی</button><button class="pay" data-p="card">💳 کارت</button></div>
+  <div class="row"><textarea id="shN" placeholder="توضیحات مثلا نوشیدنی یا تخفیف"></textarea></div>
+  <div class="btns"><button class="b4" id="shOk">ثبت</button><button class="b2" id="shNo">انصراف</button></div>
+</div></div>
+<div id="toast" hidden></div>
+<script>
+var KEY="epic2",NM={ps5:"PS5",ps4:"PS4",air:"ایرهاکی",foot:"فوتبال دستی"},IC={ps5:"🎮",ps4:"🕹️",air:"🏒",foot:"⚽"};
+var DEF={set:{ps5h:170000,ps5half:90000,ps4h:120000,ps4half:65000,air:20000,foot:20000,mode:"blk"},dev:{ps5:{running:false,start:0,acc:0,alarm:0,fired:false},ps4:{running:false,start:0,acc:0,alarm:0,fired:false}},log:[]};
+var S=load(),db=null,dl=null,pend=null,pay="cash",ac=null,armed="",curM="";
+function $(i){return document.getElementById(i)}
+function load(){var d=JSON.parse(JSON.stringify(DEF));try{var r=JSON.parse(localStorage.getItem(KEY)||"null");if(r){for(var k in r.set)d.set[k]=r.set[k];["ps5","ps4"].forEach(function(i){if(r.dev&&r.dev[i])for(var q in r.dev[i])d.dev[i][q]=r.dev[i][q]});d.log=r.log||[]}}catch(e){}return d}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function fa(n){return Number(n).toLocaleString("fa-IR")}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function toast(m){var t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){t.hidden=true},3000)}
+function P(t){return new Intl.DateTimeFormat("en-US-u-ca-persian-nu-latn",{year:"numeric",month:"numeric",day:"numeric"}).formatToParts(new Date(t)).reduce(function(o,p){o[p.type]=p.value;return o},{})}
+function z(n){return("0"+n).slice(-2)}
+function mk(t){var p=P(t);return p.year+"-"+z(p.month)}
+function dk(t){var p=P(t);return mk(t)+"-"+z(p.day)}
+function dstr(t){var p=P(t);return p.year+"/"+z(p.month)+"/"+z(p.day)}
+function tstr(t){var d=new Date(t);return z(d.getHours())+":"+z(d.getMinutes())}
+function mlab(t){return new Intl.DateTimeFormat("fa-IR-u-ca-persian",{year:"numeric",month:"long"}).format(new Date(t))}
+function el(d){return d.acc+(d.running?Date.now()-d.start:0)}
+function mins(d){return el(d)/60000}
+function fmt(ms){var s=Math.floor(ms/1000);return[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(z).join(":")}
+function price(id,m){if(m<=0)return 0;var h=S.set[id+"h"],f=S.set[id+"half"];if(S.set.mode==="min")return Math.round(m/60*h/1000)*1000;var n=Math.ceil(m/30-1e-9);return Math.floor(n/2)*h+(n%2?f:0)}
+function beep(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(function(o){var s=ac.createOscillator(),g=ac.createGain();s.connect(g);g.connect(ac.destination);s.frequency.value=880;g.gain.value=.25;s.start(ac.currentTime+o);s.stop(ac.currentTime+o+.2)});if(navigator.vibrate)navigator.vibrate([300,150,300])}catch(e){}}
+function build(){
+  var h="";
+  ["ps5","ps4"].forEach(function(id){var d=S.dev[id];
+    h+='<div class="card'+(d.running?' run':'')+'"><div class="top"><span class="name">'+IC[id]+' '+NM[id]+'</span><span class="hint">ساعتی '+fa(S.set[id+"h"])+' | نیم‌ساعت '+fa(S.set[id+"half"])+'</span></div>'+
+    '<div class="lbl">زمان گذشته</div><div class="time" id="t'+id+'">00:00:00</div><div class="cost" id="c'+id+'">۰ تومان</div>'+
+    '<div class="al">⏰ هشدار بعد از <input type="number" inputmode="numeric" data-al="'+id+'" value="'+(d.alarm||"")+'" placeholder="۰"> دقیقه</div>'+
+    '<div class="btns"><button class="b1" data-a="tog" data-i="'+id+'">'+(d.running?'مکث':(d.acc>0?'ادامه':'شروع'))+'</button><button class="b3" data-a="stop" data-i="'+id+'">پایان و ثبت</button></div></div>'});
+  ["air","foot"].forEach(function(id){
+    h+='<div class="card"><div class="top"><span class="name">'+IC[id]+' '+NM[id]+'</span><span class="hint">هر دست '+fa(S.set[id])+' تومان</span></div><div class="btns" style="margin-top:10px"><button class="b1" data-a="man" data-i="'+id+'">+ ثبت بازی</button></div></div>'});
+  $("devs").innerHTML=h;
+  document.querySelectorAll("[data-al]").forEach(function(i){i.onchange=function(){var d=S.dev[i.dataset.al];d.alarm=Math.max(0,+i.value||0);d.fired=false;save()}});
+  tick();
+}
+function tick(){
+  ["ps5","ps4"].forEach(function(id){var d=S.dev[id],m=mins(d),t=$("t"+id),c=$("c"+id);
+    if(t)t.textContent=fmt(el(d));if(c)c.textContent=fa(price(id,m))+" تومان";
+    if(d.running&&d.alarm>0&&!d.fired&&m>=d.alarm){d.fired=true;save();beep();
+      var b=document.createElement("div");b.className="ab";b.innerHTML='<span>⏰ زمان '+NM[id]+' تموم شد ('+fa(d.alarm)+' دقیقه)</span>';
+      var x=document.createElement("button");x.className="small";x.textContent="باشه";x.onclick=function(){b.remove()};b.appendChild(x);$("alert").appendChild(b)}});
+}
+$("devs").onclick=function(e){
+  var b=e.target.closest("button");if(!b)return;var id=b.dataset.i,a=b.dataset.a;
+  if(a==="tog"){var d=S.dev[id];if(d.running){d.acc=el(d);d.running=false}else{d.start=Date.now();d.running=true;beep.skip=1;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)()}catch(x){}}save();build()}
+  else if(a==="stop"){var d2=S.dev[id],m=mins(d2);if(m<=0){toast("تایمر هنوز شروع نشده");return}d2.acc=el(d2);d2.running=false;save();build();openSheet({type:id,mins:m,count:0,amount:price(id,m)})}
+  else if(a==="man"){openSheet({type:id,mins:0,count:1,amount:S.set[id]})}
+};
+function setPay(){document.querySelectorAll(".pay").forEach(function(b){b.classList.toggle("on",b.dataset.p===pay)})}
+function openSheet(o){pend=o;pay="cash";var man=o.count>0;
+  $("shT").textContent=IC[o.type]+" "+NM[o.type];
+  $("shI").innerHTML=man?'<div class="cnt"><button data-c="-1">−</button><b id="cn">'+fa(o.count)+'</b><button data-c="1">+</button></div><div class="hint">تعداد دست</div>':'مدت: <b>'+fa(Math.round(o.mins))+' دقیقه</b>';
+  $("shA").value=o.amount;$("shN").value="";setPay();$("sheet").hidden=false}
+$("sheet").onclick=function(e){
+  var c=e.target.closest("[data-c]");if(c&&pend){pend.count=Math.max(1,pend.count+ +c.dataset.c);$("cn").textContent=fa(pend.count);$("shA").value=pend.count*S.set[pend.type];return}
+  var p=e.target.closest("[data-p]");if(p){pay=p.dataset.p;setPay()}
+};
+$("shNo").onclick=function(){$("sheet").hidden=true;pend=null};
+$("shOk").onclick=function(){
+  if(!pend)return;var man=pend.count>0,t=Date.now();
+  var r={id:String(t),t:t,type:pend.type,mins:man?0:Math.round(pend.mins),count:pend.count,amount:Math.max(0,+$("shA").value||0),pay:pay,note:$("shN").value.trim()};
+  S.log.push(r);if(!man){var d=S.dev[pend.type];d.running=false;d.acc=0;d.start=0;d.fired=false;d.alarm=0}
+  try{if(db)db.doc("log/"+r.id).set(r).catch(function(){})}catch(e){}
+  save();$("sheet").hidden=true;pend=null;build();renderLog();renderReport();toast("ثبت شد ✅")};
+function rows(list,wd){return list.slice().sort(function(a,b){return b.t-a.t}).map(function(r){
+  return '<div class="rw"><div class="r1"><span>'+IC[r.type]+' '+NM[r.type]+' · '+(r.count?fa(r.count)+' دست':fa(r.mins)+' دقیقه')+' · '+(wd?dstr(r.t)+' ':'')+tstr(r.t)+'</span><b>'+fa(r.amount)+'</b></div><div class="r2"><span>'+(r.pay==="card"?'💳 کارت':'💵 نقدی')+(r.note?' — '+esc(r.note):'')+'</span><button class="x" data-del="'+r.id+'">'+(armed===r.id?'حذف؟':'✕')+'</button></div></div>'}).join("")||'<div class="hint">چیزی ثبت نشده</div>'}
+function sums(L){var t=0,c=0,k=0;L.forEach(function(r){t+=r.amount;if(r.pay==="card")k+=r.amount;else c+=r.amount});return{t:t,c:c,k:k}}
+function renderLog(){var key=dk(Date.now()),L=S.log.filter(function(r){return dk(r.t)===key}),s=sums(L);
+  $("tot").textContent=fa(s.t);$("tpay").innerHTML='<span>💵 نقدی '+fa(s.c)+'</span><span>💳 کارت '+fa(s.k)+'</span><span>'+fa(L.length)+' ثبت</span>';$("tlog").innerHTML=rows(L,false)}
+function renderReport(){
+  var keys={};keys[mk(Date.now())]=Date.now();S.log.forEach(function(r){keys[mk(r.t)]=r.t});
+  var ks=Object.keys(keys).sort().reverse();if(!curM||!keys[curM])curM=ks[0];
+  $("ms").innerHTML=ks.map(function(k){return'<option value="'+k+'"'+(k===curM?' selected':'')+'>'+mlab(keys[k])+'</option>'}).join("");
+  var L=S.log.filter(function(r){return mk(r.t)===curM}),s=sums(L);
+  $("mtot").textContent=fa(s.t);$("mpay").innerHTML='<span>💵 نقدی '+fa(s.c)+'</span><span>💳 کارت '+fa(s.k)+'</span><span>'+fa(L.length)+' ثبت</span>';
+  $("msum").innerHTML=["ps5","ps4","air","foot"].map(function(id){var a=L.filter(function(r){return r.type===id}),q=sums(a);return'<div class="cr"><span>'+IC[id]+' '+NM[id]+' ('+fa(a.length)+')</span><b>'+fa(q.t)+'</b></div>'}).join("");
+  $("mlog").innerHTML=rows(L,true)}
+$("ms").onchange=function(){curM=this.value;renderReport()};
+document.addEventListener("click",function(e){
+  var x=e.target.closest("[data-del]");if(x){var id=x.dataset.del;if(armed!==id){armed=id;renderLog();renderReport();setTimeout(function(){if(armed===id){armed="";renderLog();renderReport()}},3000);return}
+    armed="";S.log=S.log.filter(function(r){return r.id!==id});try{if(db)db.doc("log/"+id).delete().catch(function(){})}catch(er){}save();renderLog();renderReport();return}
+  var a=e.target.closest("[data-alarm]");if(a){var d=S.dev[a.dataset.alarm];d.alarm=+a.dataset.m;d.fired=false;save();build();toast("هشدار روی "+NM[a.dataset.alarm]+" تنظیم شد")}
+});
+$("amt").oninput=function(){var a=+this.value||0,h="";if(a>0)["ps5","ps4"].forEach(function(id){var m=Math.floor(a/S.set[id+"h"]*60);h+='<div class="cr"><span>'+NM[id]+': حدود <b>'+fa(m)+'</b> دقیقه</span><button class="small" data-alarm="'+id+'" data-m="'+m+'">⏰ هشدار</button></div>'});$("cres").innerHTML=h};
+function setui(){var f=[["ps5h","PS5 یک ساعت"],["ps5half","PS5 نیم‌ساعت"],["ps4h","PS4 یک ساعت"],["ps4half","PS4 نیم‌ساعت"],["air","ایرهاکی هر دست"],["foot","فوتبال دستی هر دست"]];
+  $("setl").innerHTML=f.map(function(x){return'<div class="st"><span>'+x[1]+'</span><input type="number" inputmode="numeric" data-s="'+x[0]+'" value="'+S.set[x[0]]+'"></div>'}).join("")+
+  '<div class="st"><span>روش محاسبه</span><select data-s="mode"><option value="blk"'+(S.set.mode==="blk"?" selected":"")+'>نیم‌ساعتی (رو به بالا)</option><option value="min"'+(S.set.mode==="min"?" selected":"")+'>دقیقه‌ای</option></select></div>';
+  document.querySelectorAll("[data-s]").forEach(function(i){i.onchange=function(){var k=i.dataset.s;S.set[k]=k==="mode"?i.value:Math.max(0,+i.value||0);save();build()}})}
+$("tT").onclick=function(){$("pT").hidden=false;$("pR").hidden=true;$("tT").classList.add("on");$("tR").classList.remove("on")};
+$("tR").onclick=function(){$("pT").hidden=true;$("pR").hidden=false;$("tR").classList.add("on");$("tT").classList.remove("on");renderReport()};
+function table(){var L=S.log.filter(function(r){return mk(r.t)===curM}).sort(function(a,b){return a.t-b.t}),a=[["تاریخ","ساعت","دستگاه","مدت (دقیقه)","تعداد دست","مبلغ (تومان)","پرداخت","توضیحات"]],t=0;
+  L.forEach(function(r){t+=r.amount;a.push([dstr(r.t),tstr(r.t),NM[r.type],r.mins||"",r.count||"",r.amount,r.pay==="card"?"کارت":"نقدی",r.note||""])});a.push(["جمع کل","","","","",t,"",""]);return a}
+async function exp(kind){
+  var a=table();if(a.length<3){toast("برای این ماه چیزی ثبت نشده");return}
+  try{if(!dl&&typeof claude!=="undefined")dl=await claude.use("downloads")}catch(e){}
+  if(!dl){toast("خروجی روی این دستگاه فعال نیست");return}
+  try{
+    if(kind==="csv"){var c="\ufeff"+a.map(function(r){return r.map(function(v){return'"'+String(v).replace(/"/g,'""')+'"'}).join(",")}).join("\r\n");await dl.save({filename:"EPIC-"+curM+".csv",data:c})}
+    else{if(typeof XLSX==="undefined"){toast("کتابخانه اکسل لود نشد - اینترنت رو چک کن");return}
+      var ws=XLSX.utils.aoa_to_sheet(a),wb=XLSX.utils.book_new();ws["!cols"]=[{wch:12},{wch:8},{wch:14},{wch:12},{wch:10},{wch:14},{wch:8},{wch:30}];
+      XLSX.utils.book_append_sheet(wb,ws,"EPIC "+curM);wb.Workbook={Views:[{RTL:true}]};
+      var out=XLSX.write(wb,{bookType:"xlsx",type:"array"});await dl.save({filename:"EPIC-"+curM+".xlsx",data:new Blob([out])})}
+  }catch(e){if(!e||e.code!=="user_declined")toast("ذخیره نشد")}}
+$("xx").onclick=function(){exp("xlsx")};$("xc").onclick=function(){exp("csv")};
+async function initDb(){try{if(typeof claude==="undefined")return;db=await claude.use("db");if(!db)return;
+  var snap=await db.collection("log").get(),ids={};
+  snap.docs.forEach(function(x){var r=x.data();if(r&&r.id){ids[r.id]=1;if(!S.log.some(function(l){return l.id===r.id}))S.log.push(JSON.parse(JSON.stringify(r)))}});
+  S.log.forEach(function(l){if(!ids[l.id])db.doc("log/"+l.id).set(l).catch(function(){})});
+  save();renderLog();renderReport()}catch(e){}}
+build();setui();renderLog();renderReport();setInterval(tick,1000);initDb();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</body>
+</html>
